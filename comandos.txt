@@ -1,0 +1,24 @@
+    1  docker --version
+    2  act --version
+    3  curl -O https://raw.githubusercontent.com/nektos/act/master/install.sh
+    4  sudo bash install.sh
+    5  sudo mv ./bin/act /usr/local/bin/act
+    6  act --version
+    7  ls -la
+    8  nano 01-hello-local.yml
+    9  act -l
+   10  cd ..
+   11  act -l
+   12  act -W .github/workflows/01-hello-local.yml | grep "Iniciando\|Finalizado\|v"
+   13  cd
+   14  cd meu-projeto-ci
+   15  cd .github/
+   16  cd workflows
+   17  nano 02-pipeline-principal.yml
+   18  act -n
+   19  cd ..
+   20  act -n
+   21  act -W .github/workflows/02-pipeline-principal.yml -P ubuntu-latest=node:slim
+   22  act -j scan-de-seguranca
+   23  nano README.md
+   24  history 50 > comandos.txt
